@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task</title>
+</head>
+<body>
+
+<h2 th:text="${task.id == 0} ? 'Dodaj zadanie' : 'Edytuj zadanie'"></h2>
+
+<form th:action="@{/tasks/save}"
+      th:object="${task}"
+      method="post">
+
+    <!-- ID (ukryte, potrzebne do edycji) -->
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Nazwa zadania:</label><br>
+    <input type="text" th:field="*{taskName}" required/><br><br>
+
+    <label>Zrobione:</label>
+    <input type="checkbox" th:field="*{done}"/><br><br>
+
+    <button type="submit">💾 Zapisz</button>
+</form>
+
+<br>
+<a href="/tasks">⬅ Powrót</a>
+
+</body>
+</html>

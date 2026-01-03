@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ToDo List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1> ToDo List</h1>
+
+<a href="/tasks/add">➕ Dodaj zadanie</a>
+<br><br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nazwa zadania</th>
+        <th>Zrobione</th>
+        <th>Akcje</th>
+    </tr>
+
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.taskName}"></td>
+        <td th:text="${task.done}"></td>
+        <td>
+            <a th:href="@{/tasks/edit(id=${task.id})}">✏️ Edytuj</a>
+            |
+            <a th:href="@{/tasks/delete(id=${task.id})}"
+               onclick="return confirm('Usunąć zadanie?')">
+                🗑 Usuń
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
